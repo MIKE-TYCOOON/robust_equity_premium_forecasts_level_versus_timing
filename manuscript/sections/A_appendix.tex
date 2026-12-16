@@ -1,0 +1,95 @@
+\section{Declarations}\label{app:declarations}
+
+\paragraph{Use of generative AI.} During this work the author used the generative AI tools Claude (Anthropic) and ChatGPT and Codex (OpenAI). They were used to write and run analysis code, to re-implement the analyses independently for verification, to search the literature and to draft and edit the text. No AI tool was used to create or change data. The author directed the work, checked the results and the text, and takes full responsibility for the content of the paper.
+
+\paragraph{Data availability.} The U.S. data of \citet{WelchGoyal2008} and \citet{GoyalWelchZafirov2024} are available on Amit Goyal's website. The U.S. data used for the crisis analysis come from Robert Shiller's website and from FRED. The Jord\`a--Schularick--Taylor Macrohistory Database (Release~6) is available at \url{https://www.macrohistory.net/database/}. The five-market data from Refinitiv Datastream are licensed and cannot be shared. The code, the checksums of all input files and a self-contained package that reproduces the U.S. replication from public data will be made available at \url{https://github.com/MIKE-TYCOOON/robust_equity_premium_forecasts_level_versus_timing}.
+
+\paragraph{Funding.} This research received no external funding.
+
+\paragraph{Conflict of interest.} The author declares no conflict of interest.
+
+\section{Proofs}\label{app:proofs}
+
+The ridge objective is $\sum_{i=1}^n (y_{i+1} - a - b x_i)^2 + \lambda(a^2 + b^2)$ in the penalized-intercept version and $\sum_{i=1}^n (y_{i+1} - a - b x_i)^2 + \lambda b^2$ in the free-intercept version. Other scalings of the loss or the penalty, such as the factor $\tfrac12$ in \citet{HaoWang2023}, change only the value of $\lambda$.
+
+\paragraph{Proof of Proposition~\ref{prop:ridge}.} (i) The first-order condition for $a$ is $\sum_i (y_{i+1} - a - b x_i) = 0$, so $a = \bar y - b \bar x$ for every $b$, and $L = a + b\bar x = \bar y$. (ii) The first-order condition for $a$ is $\sum_i (y_{i+1} - a - b x_i) = \lambda a$, that is $n(\bar y - a - b\bar x) = \lambda a$, so $L - \bar y = -\lambda a/n$. (iii) With $\bar x = 0$, $L = a$, and (ii) gives $n \bar y - n a = \lambda a$, so $a = \bar y\, n/(n+\lambda)$. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:huber}.} The objective is $\sum_i \rho_c(y_{i+1} - a - b x_i)$, plus a penalty on $b$ only. The first-order condition for $a$ is $\sum_i \psi_c(y_{i+1} - a - \hat b x_i) = 0$. Substituting $a = L_H - \hat b \bar x$ gives $y_{i+1} - a - \hat b x_i = u_i - L_H$, so $\sum_i \psi_c(u_i - L_H) = 0$. This is the defining equation of the Huber location of $u_1, \ldots, u_n$. Since $\bar u = \bar y$, equation~\eqref{eq:huberlevel} follows. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:onestep}.} Let $g(\theta) = E[\psi_c(U - \theta)]$. Because $U$ has no mass at $\mu \pm c$, $g$ is differentiable at $\mu$ with $g'(\mu) = -P(|r| \le c) < 0$, and the Newton step from $\mu$ is $\theta^{(1)} = \mu - g(\mu)/g'(\mu) = \mu + E[\psi_c(r)]/P(|r| \le c)$. For every $r$, $\psi_c(r) = r - (r - c)_+ + (-r - c)_+$. Because $E[r] = 0$, $E[\psi_c(r)] = E[(-r - c)_+] - E[(r - c)_+]$, which gives equation~\eqref{eq:onestep}. \qed
+
+\paragraph{Convexity.} If $\log(1 + R) \sim N(\mu, \sigma^2)$, then $E[R] = \exp(\mu + \sigma^2/2) - 1$ and the median of $R$ is $\exp(\mu) - 1$. Their difference is $\exp(\mu)\{\exp(\sigma^2/2) - 1\}$, which is close to $\sigma^2/2$ when $\mu$ and $\sigma^2$ are small.
+
+\section{Protocols, deviations and corrections}\label{app:protocols}
+
+The replication of \citet{HaoWang2023} was the first analysis. Each later analysis has a protocol file with a time stamp that fixes the sample, the methods, the tests and the decision rule. The protocols were written before the forecasts were computed, with two exceptions: the crisis analysis (item 9) and the decision rule for the normal periods (item 7). The main results were then checked with independent code, whose scope is listed below. This appendix lists the deviations from the protocols and the errors found during verification.
+
+\subsection{Deviations and corrections}
+
+\begin{enumerate}
+\item \emph{Replication inputs.} The tuning grid in the online appendix of \citet{HaoWang2023} was not available. I used the grid in Section~\ref{sec:data}. The 2017 data come from a research mirror whose last edit is dated November 2018. I could not confirm that it is the file used by \citet{HaoWang2023}. The replication met a criterion set in advance: an average within 0.30 percentage points of 0.55\% and at least seven matching signs.
+\item \emph{U.S. location fit, free intercept.} The first implementation of the location fit for the free-intercept version gave a slope of 0.64 and an $R^2$ of 0.29. An audit of 15 windows found that the location had been computed incorrectly, although the saved penalties, cutoffs and level shifts were correct. After the correction the slope is 0.98 and the $R^2$ 0.99. The paper reports the corrected values. The cause of the original error at the level of individual rows could not be recovered.
+\item \emph{Power simulation.} The original protocol for the power simulation did not specify how an independent first-order autoregressive signal produces a positive expected gain. The independent check added an explicit component that improves the forecast. The simulated power values of the two versions therefore do not match exactly. The analytical minimum detectable effects match.
+\item \emph{Direction of the JST level shift.} A first report described the Huber level shift in the JST data as upward. It is downward. The numbers were not affected.
+\item \emph{German extreme year.} A first report named 1923 as the extreme year for Germany. The 1923 excess return is missing because the bill rate is missing, and the extreme year in the data is 1922.
+\item \emph{Horizon test.} In a test of the convexity effect across return horizons in U.S. data, the bootstrap used overlapping blocks, while the protocol specified non-overlapping blocks. The recomputation with non-overlapping blocks does not change the decision, which was that the effect was not confirmed.
+\item \emph{Normal periods.} For the U.S. normal periods, the independent check computed the level part at the exact training mean of the predictor and found 0.778 instead of 0.789 percentage points. The paper reports 0.78. The saved protocol file for this analysis does not confirm that the decision rule was fixed before the computation.
+\item \emph{Convexity-corrected forecasts.} The positive interval for CRM relative to the prevailing mean refers to the average of normalized country--asset cells. With equal weights for calendar years it is $[-0.10, 1.27]$. The rolling 30-year design was specified after the result for the expanding window was known.
+\item \emph{Crisis phases.} The point estimates of the gains around U.S. crises come from a script written before the protocol. The protocol added the decomposition into level and slope parts and the bootstrap intervals. All 36 phase rows of the original script were reproduced.
+\item \emph{Random seeds.} Some protocols did not record the random seed or the exact normalization of the bootstrap. The verification recovered them from the saved numbers.
+\item \emph{Rounding.} Three numbers in internal reports were rounded incorrectly ($4.28$, $0.39$ and $-1.42$ instead of $4.27$, $0.38$ and $-1.41$). The paper uses the correct values.
+\item \emph{Label of the convexity gap.} An internal report labeled the value 2.43 as the Huber location minus the mean. It is the difference between the forecast errors of the Huber location and of the prevailing mean, so the Huber forecasts are lower by 2.43 percentage points per year.
+\item \emph{U.S. convexity-corrected benchmark.} In the first 120 out-of-sample months, the rolling 360-month window contains only 240 to 359 months of history.
+\item \emph{Normal periods with overlapping targets.} For the three-month horizon, forecasts whose target overlaps an excluded month are dropped, and the 24-month blocks of the bootstrap then join observations that are not adjacent in time. On the full calendar the U.S. interval is $[-0.23, 2.09]$, and the conclusion is the same.
+\item \emph{Crisis bootstrap.} For the post-crisis phase, 13,132 of 19,999 bootstrap draws contain all three episodes and are used.
+\item \emph{Welsch loss.} The five-market Welsch results with all three predictors use a saved forecast path from an earlier analysis.
+\end{enumerate}
+
+\subsection{Scope of the independent checks}
+
+\begin{itemize}
+\item U.S. replication and level controls: all 19,656 grid evaluations for three dates and all predictors, all 144 parameter choices, all 852 weights of the level control, and all $R^2$ values and tests of the main table.
+\item Forecast families: the combination forecast and lasso were recomputed with a separate formula, which reproduced $R^2$ and CER beyond the level control to $10^{-9}$. The other families were not re-implemented.
+\item Level--timing split forecasts: all 154,730 forecast rows.
+\item Location fits: 26 Huber locations with an alternative quadrature and the identity of level plus slope with the total shift in every window. Least absolute deviations and the Welsch loss: four windows.
+\item Crisis phases: the coefficients that reproduce 1,436 saved forecast pairs, and the estimating equations in 72 windows.
+\item JST panel and crash analysis: phase membership, window chronology and coefficients for three countries (the United Kingdom, Germany and Japan), and all bootstrap statistics.
+\item Analyses of normal periods, loss functions, the switching rule, volatility, convexity and the U.S. convexity-corrected benchmark: full independent recomputation from the input files.
+\item Five-market tuning: all choices of cutoff and penalty in 2,344 windows for the United Kingdom and Japan.
+\item Minimum detectable effects: independent recomputation of the analytical values.
+\item Formal results: the identities of Propositions~\ref{prop:ridge} and~\ref{prop:huber} in 120 U.S. windows, to a tolerance of $10^{-10}$.
+\end{itemize}
+
+\section{Additional table}\label{app:tables}
+
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{Replication of Hao and Wang (2023), Table 2, by predictor}\label{tab:bypredictor}
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+Predictor & OLS & Ridge & Huber & Huber--Ridge & CW $p$ \\
+\midrule
+DP & $-0.11$ / $-0.12$ & $0.60$ / $0.49$ & $1.06$ / $0.33$ & $0.49$ / $0.45$ & 0.014 \\
+DY & $-0.44$ / $-0.44$ & $0.85$ / $0.55$ & $1.40$ / $0.41$ & $0.95$ / $0.88$ & 0.003 \\
+EP & $-1.51$ / $-1.53$ & $-0.11$ / $0.07$ & $-0.06$ / $-1.15$ & $0.60$ / $0.31$ & 0.018 \\
+BM & $-1.44$ / $-1.55$ & $0.27$ / $-0.91$ & $0.49$ / $-0.45$ & $0.69$ / $0.74$ & 0.011 \\
+NTIS & $-0.52$ / $-0.52$ & $0.33$ / $0.23$ & $-0.30$ / $-0.60$ & $0.33$ / $0.53$ & 0.017 \\
+TBL & $0.06$ / $0.08$ & $0.44$ / $0.51$ & $0.43$ / $0.07$ & $0.74$ / $0.94$ & 0.011 \\
+LTY & $-0.68$ / $-0.68$ & $0.30$ / $0.37$ & $-0.21$ / $-0.87$ & $0.40$ / $0.28$ & 0.027 \\
+LTR & $-0.76$ / $-0.76$ & $-0.48$ / $-0.41$ & $-0.49$ / $-0.96$ & $-0.36$ / $0.55$ & 0.107 \\
+DFY & $-0.17$ / $-0.17$ & $0.29$ / $0.02$ & $0.01$ / $-0.22$ & $0.40$ / $0.46$ & 0.018 \\
+DFR & $-0.24$ / $-0.24$ & $0.18$ / $-0.25$ & $-0.46$ / $-0.02$ & $-0.05$ / $0.26$ & 0.100 \\
+INFL & $-0.06$ / $-0.04$ & $0.29$ / $-0.09$ & $0.24$ / $-0.05$ & $0.50$ / $0.72$ & 0.014 \\
+SVAR & $0.16$ / $0.16$ & $0.39$ / $0.10$ & $0.61$ / $0.30$ & $0.95$ / $0.42$ & 0.005 \\
+\midrule
+Average & $-0.47$ / $-0.48$ & $0.28$ / $0.06$ & $0.23$ / $-0.27$ & $0.47$ / $0.55$ & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: Out-of-sample $R^2$ in \%, replication on the 2025 vintage / published value. Ridge and Huber--Ridge with penalized intercept. CW $p$: one-sided $p$-value of the test of \citet{ClarkWest2007} for Huber--Ridge against the prevailing mean, with a conventional standard error. January 1947 to December 2017.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

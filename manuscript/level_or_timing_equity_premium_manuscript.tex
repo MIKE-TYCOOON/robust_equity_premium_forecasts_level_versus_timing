@@ -1,0 +1,32 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,threeparttable,float}
+\usepackage{siunitx}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\parskip}{3pt}
+\sisetup{group-digits=false}
+\newcommand{\CI}[2]{\ensuremath{[\num{#1},\,\num{#2}]}}
+\newtheorem{proposition}{Proposition}
+
+\title{Level or Timing? Where the Gains of Robust Regularized\\Equity Premium Forecasts Come From}
+\author{Misha Lyashenko\\[2pt]
+\small Faculty of Economics, Universit\`a della Svizzera italiana (USI), Lugano}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_literature}
+\input{sections/03_framework}
+\input{sections/04_data}
+\IfFileExists{sections/05_results.tex}{\input{sections/05_results}}{\section{Results}\label{sec:results}}
+\IfFileExists{sections/06_robustness.tex}{\input{sections/06_robustness}}{\section{Robustness and power}\label{sec:robust}}
+\IfFileExists{sections/07_conclusion.tex}{\input{sections/07_conclusion}}{\section{Conclusion}\label{sec:conclusion}}
+\input{sections/99_references}
+\appendix
+\IfFileExists{sections/A_appendix.tex}{\input{sections/A_appendix}}{\section{Proofs}\label{app:proofs}\section{Protocols}\label{app:protocols}}
+\end{document}

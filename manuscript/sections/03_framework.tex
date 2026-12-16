@@ -1,0 +1,91 @@
+\section{Level and slope of a linear forecast}\label{sec:framework}
+
+\subsection{Decomposition}
+
+Consider a univariate predictive regression estimated on a training window of $n$ pairs,
+\begin{equation}
+y_{i+1} = \alpha + \beta x_i + \varepsilon_{i+1}, \qquad i = 1, \ldots, n,
+\end{equation}
+where $y_{i+1}$ is the excess return and $x_i$ the predictor. Let $\bar x$ and $\bar y$ denote the training means. An estimator $m$ gives an intercept $a_m$, a slope $b_m$ and the forecast $f_m = a_m + b_m x_t$ for the current predictor value $x_t$. Define the \emph{level} of $m$ as its forecast at the training mean of the predictor,
+\begin{equation}\label{eq:level}
+L_m = a_m + b_m \bar x .
+\end{equation}
+Every forecast can then be written as
+\begin{equation}\label{eq:forecast}
+f_m = L_m + b_m (x_t - \bar x).
+\end{equation}
+The prevailing mean (PM) is the special case $L_{PM} = \bar y$ and $b_{PM} = 0$. For two estimators $m$ and $k$,
+\begin{equation}\label{eq:difference}
+f_m - f_k = (L_m - L_k) + (b_m - b_k)(x_t - \bar x).
+\end{equation}
+The first term does not depend on the current value of the predictor. A forecast that ignores $x_t$ would produce it. I call it the level part. Only the second term uses the information in $x_t$. I call it the timing part. Relative to OLS, a smaller timing part can lower the forecast error simply by reducing the noise in an estimated slope. Evidence that the predictor carries information therefore requires a comparison with forecasts that do not use $x_t$, such as the prevailing mean or the level control in Section~\ref{sec:control}.
+
+The level is evaluated at $\bar x$ and not at $x = 0$. The intercept $a_m$ depends on the units of the predictor, and for most predictors $x = 0$ lies far from the data. At $\bar x$ the level is the forecast the model makes in an average state.
+
+\subsection{The ridge level}
+
+Ridge regression adds the penalty $\lambda(a^2 + b^2)$ or $\lambda b^2$ to the sum of squared residuals. \citet{HaoWang2023} penalize both coefficients (their Equation~(7)). Their objective uses the mean of the squared residuals and the penalty $\tfrac12 \lambda_{HW} \lVert \Theta \rVert^2$, which corresponds to $\lambda = n\lambda_{HW}/2$ here. I call this the penalized-intercept version and the version with $\lambda b^2$ the free-intercept version.
+
+\begin{proposition}\label{prop:ridge}
+(i) In the free-intercept version, $L_{\text{Ridge}} = \bar y$ for every $\lambda \ge 0$.
+(ii) In the penalized-intercept version, $L_{\text{Ridge}} - \bar y = -\lambda a_{\text{Ridge}}/n$, where $a_{\text{Ridge}}$ is the penalized intercept.
+(iii) If in addition the predictor is centered ($\bar x = 0$), $L_{\text{Ridge}} = \bar y \, n/(n + \lambda)$.
+\end{proposition}
+
+Part (i) says that a slope penalty alone does not change the level. A free-intercept ridge forecast differs from the prevailing mean only through the timing part. Part (ii) says that a penalty on the intercept moves the level against the sign of the penalized intercept. Part (iii) shows that with a centered predictor this is a shrinkage of the level toward zero by the factor $n/(n+\lambda)$. With an uncentered predictor, as in the raw units used by \citet{HaoWang2023}, the intercept $a_{\text{Ridge}}$ depends on the units of the predictor, and its sign need not equal the sign of $\bar y$. In the empirical part I therefore always compute levels at $\bar x$. The proofs are in Appendix~\ref{app:proofs}.
+
+\subsection{The Huber level}
+
+The Huber loss with cutoff $c$ is $\rho_c(r) = r^2/2$ for $|r| \le c$ and $c|r| - c^2/2$ otherwise. Its derivative is $\psi_c(r) = \max(-c, \min(c, r))$. Fix the slope estimate $\hat b$ and define the slope-adjusted returns
+\begin{equation}
+u_i = y_{i+1} - \hat b (x_i - \bar x), \qquad i = 1, \ldots, n.
+\end{equation}
+Their mean is $\bar u = \bar y$.
+
+\begin{proposition}\label{prop:huber}
+With the Huber loss and a free intercept, the level $L_H$ solves $\sum_{i=1}^n \psi_c(u_i - L_H) = 0$. That is, $L_H$ is the Huber location of $u_1, \ldots, u_n$, and
+\begin{equation}\label{eq:huberlevel}
+L_H - \bar y = T_c(u) - \bar u ,
+\end{equation}
+where $T_c(u)$ denotes the Huber location.
+\end{proposition}
+
+The same result holds for Huber--Ridge with a free intercept, because the slope penalty does not enter the first-order condition for the intercept. The level of a Huber regression is therefore a robust location of the slope-adjusted returns, while the level of a least squares regression is their mean. The two coincide when the distribution of $u$ is symmetric. The next result gives the sign and size of the difference.
+
+\begin{proposition}\label{prop:onestep}
+Let $U$ have mean $\mu$ and let $r = U - \mu$. Assume that $P(|r| \le c) > 0$ and that $U$ has no mass at $\mu \pm c$. Then one Newton step for the equation $E[\psi_c(U - \theta)] = 0$, started at $\theta = \mu$, gives
+\begin{equation}\label{eq:onestep}
+\theta^{(1)} = \mu + \frac{E[(-r - c)_+] - E[(r - c)_+]}{P(|r| \le c)} ,
+\end{equation}
+where $(z)_+ = \max(z, 0)$.
+\end{proposition}
+
+I call $\theta^{(1)} - \mu$ the one-step formula for the Huber level shift. It approximates the shift $\theta_c - \mu$ of the exact Huber location $\theta_c$.
+
+The numerator compares the expected excess of the left tail beyond $-c$ with the expected excess of the right tail beyond $c$. If the left tail is heavier, as for monthly stock returns, the Huber location lies above the mean and the Huber forecast lies above the least squares forecast. If the right tail is heavier, the Huber location lies below the mean. The shift does not depend on the current value of the predictor, so it is a pure level effect in the sense of equation~\eqref{eq:difference}.
+
+Simple annual returns are a case with a heavier right tail. If log returns are normal with mean $\mu$ and variance $\sigma^2$, the mean of simple returns exceeds their median by $\exp(\mu)\{\exp(\sigma^2/2) - 1\}$, which is close to $\sigma^2/2$ when $\mu$ and $\sigma^2$ are small. For this distribution the Huber location lies between the median and the mean. I checked this numerically for $\sigma$ between 0.05 and 1.2 and cutoffs between $0.25\sigma$ and $5\sigma$. Therefore a Huber forecast of simple annual returns lies below the mean by an amount that rises with $\sigma^2/2$. Section~\ref{sec:results} measures this relation in the JST data.
+
+\subsection{Huber--Ridge relative to OLS}
+
+Combining the two results, the difference between the penalized-intercept Huber--Ridge forecast and the OLS forecast has three parts:
+\begin{equation}\label{eq:threeparts}
+f_{\text{HR}} - f_{\text{OLS}} = \underbrace{(L_{\text{Ridge}} - \bar y)}_{\text{(a) intercept penalty}} + \underbrace{(L_{\text{HR}} - L_{\text{Ridge}})}_{\text{(b) Huber level}} + \underbrace{(b_{\text{HR}} - b_{\text{OLS}})(x_t - \bar x)}_{\text{(c) slope}} ,
+\end{equation}
+where the ridge forecast uses the penalty chosen for Huber--Ridge, and $L_{\text{OLS}} = \bar y$. By Proposition~\ref{prop:ridge}(ii), part (a) has the opposite sign of the penalized ridge intercept. With a penalized intercept, the level of Huber--Ridge is not exactly a Huber location, because the penalty also enters the first-order condition for the intercept. Part (b) therefore has only approximately the sign given by Proposition~\ref{prop:onestep}. Section~\ref{sec:results} shows that the approximation is close for the U.S. data. Only part (c) changes the response to the current predictor.
+
+\subsection{Evaluation against a level control}\label{sec:control}
+
+Let $e_{m,t} = y_{t+1} - f_{m,t}$ be the out-of-sample error of method $m$. The out-of-sample $R^2$ of \citet{CampbellThompson2008} is
+\begin{equation}
+R^2_{\text{OOS}} = 1 - \frac{\sum_t e_{m,t}^2}{\sum_t e_{\text{PM},t}^2} .
+\end{equation}
+Parts (a) and (b) of equation~\eqref{eq:threeparts} do not use the current value of the predictor, so part of a positive $R^2_{\text{OOS}}$ can be reproduced without it. I therefore use a level control $L^*_t = w_t \bar y_t$, where $\bar y_t$ is the prevailing mean and the weight $w_t \in \{0, 0.25, 0.5, 0.75, 1\}$ minimizes the squared error of the last 12 forecasts whose targets are already observed at time $t$. The control uses no predictor. The level-adjusted $R^2$ of method $m$ is
+\begin{equation}
+\text{LA-}R^2 = 1 - \frac{\sum_t e_{m,t}^2}{\sum_t e_{L^*,t}^2} .
+\end{equation}
+I call LA-$R^2$ the gain beyond the level control. The weight $w_t$ is at most one, so the control can shrink the prevailing mean but cannot raise it. An upward level shift, such as part (b) for U.S. returns, can therefore still contribute to a positive LA-$R^2$. A positive LA-$R^2$ is thus not sufficient evidence of timing. A negative LA-$R^2$ does not rule out timing either, because a method can have useful timing and a worse level than the control. As a sensitivity check I also use a wide grid with weights up to 1.5. To isolate timing, I form a level--timing split forecast that combines the level of the control with a shrunken timing part of method $m$,
+\begin{equation}
+f^{\text{LT}}_{m,t} = L^*_t + s_t \{ f_{m,t}(x_t) - f_{m,t}(\bar x) \},
+\end{equation}
+where $f_{m,t}(\bar x)$ is the forecast of method $m$ at the training mean of the predictor and $s_t \in \{0, 0.25, 0.5, 0.75, 1\}$ is chosen on the same 12 past forecasts, with ties resolved toward the smaller value. For linear methods the timing part is $b_m(x_t - \bar x)$. For the restricted forecasts of \citet{CampbellThompson2008} it is the difference between the two restricted forecasts.

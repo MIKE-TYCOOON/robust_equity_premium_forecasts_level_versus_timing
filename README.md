@@ -1,6 +1,6 @@
-# Level, Not Timing: Robust Regularized Forecasts of the Equity Premium
+# Level or Timing? Where the Gains of Robust Regularized Equity Premium Forecasts Come From
 
-Code and manuscript for the paper *"Level, Not Timing: What Robust Regularized Forecasts of the Equity Premium Actually Do"* by Misha Lyashenko (Università della Svizzera italiana, Lugano).
+Code and manuscript for the paper *"Level or Timing? Where the Gains of Robust Regularized Equity Premium Forecasts Come From"* by Misha Lyashenko (Università della Svizzera italiana, Lugano).
 
 ## What the paper does
 
@@ -10,14 +10,14 @@ Every linear forecast splits exactly into a level at the training mean of the pr
 
 1. replicates the Huber-Ridge forecasts of Hao and Wang (2023, *Journal of Forecasting*) on U.S. data and decomposes their gain over OLS into an intercept-penalty effect, a Huber level effect and a slope effect;
 2. shows that the Huber level is a robust location of the window residuals and checks a one-step formula for it in the U.S., in five developed markets and in 16 countries of the Jordà-Schularick-Taylor database;
-3. compares 13 forecast families with a validation-tuned level control;
+3. compares 13 forecast families with a validation-tuned level control and reports the power of each test;
 4. evaluates a convexity-corrected log-mean forecast of the level.
 
 ## Repository layout
 
 | Folder | Contents |
 |---|---|
-| `manuscript/` | LaTeX source and PDF of the working paper, and the main results tables |
+| `manuscript/` | LaTeX source (main file and `sections/`) and PDF of the working paper |
 | `us_replication_package_hao_and_wang_2023/` | Self-contained code that reproduces the U.S. replication, the level-slope decomposition, the level controls and the power calculations from public data |
 | `research_code/` | Scripts used for the remaining analyses, archived as they were run (see the README in that folder) |
 | `DATA_SOURCES_AND_LICENSES.md` | Where to download each data set, file checksums, and which data cannot be shared |
@@ -39,14 +39,14 @@ Download links and SHA-256 checksums for both workbooks are in `DATA_SOURCES_AND
 
 ```sh
 cd manuscript
-pdflatex level_not_timing_equity_premium_manuscript.tex
-pdflatex level_not_timing_equity_premium_manuscript.tex
+pdflatex level_or_timing_equity_premium_manuscript.tex
+pdflatex level_or_timing_equity_premium_manuscript.tex
 ```
 
 ## Status
 
-Working paper, December 2026. The manuscript is incomplete: sections after the introduction are being written.
+Working paper, December 2026. Complete first draft.
 
 ## Citation
 
-Lyashenko, M. (2026). Level, not timing: What robust regularized forecasts of the equity premium actually do. Working paper, Università della Svizzera italiana.
+Lyashenko, M. (2026). Level or timing? Where the gains of robust regularized equity premium forecasts come from. Working paper, Università della Svizzera italiana.

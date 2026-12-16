@@ -1,0 +1,53 @@
+\section{Robustness and power}\label{sec:robust}
+
+\subsection{Power}
+
+Table~\ref{tab:mde} reports the minimum detectable effects. For the U.S. forecasts, the minimum detectable LA-$R^2$ is 0.38 to 0.39 percentage points for ridge with a penalized intercept, 1.04 to 1.16 for Huber--Ridge and 1.26 to 1.36 for the combination forecast. The estimated LA-$R^2$ values of 0.2 to 0.5 percentage points in Table~\ref{tab:families} are below the thresholds for Huber--Ridge and the combination. In a simulation with a true gain of one percentage point, the test detects the gain in about 40\% of the samples. In the five markets, the minimum detectable effect for Huber--Ridge is 11 to 14 percentage points, so only very large timing gains could be detected there. In the JST panel, the value computed before the models were run is 1.8 percentage points.
+
+For the post-crash comparison of Huber and OLS in the JST data, the minimum detectable gain computed from the realized loss differences is 7.5 percentage points. The post-crash result in Table~\ref{tab:crises} is therefore not informative about gains smaller than that. In the U.S. data, the minimum detectable effect for Huber--Ridge is about twice its published gain. The power to detect timing gains is low in all data sets and very low in the five markets.
+
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{Minimum detectable effects}\label{tab:mde}
+\begin{tabular}{@{}l l r S[table-format=2.2] S[table-format=2.2]@{}}
+\toprule
+Sample & Method or comparison & \multicolumn{1}{c}{N} & \multicolumn{1}{c}{Newey--West} & \multicolumn{1}{c}{Block bootstrap} \\
+\midrule
+U.S., 1947--2017 & Ridge, penalized intercept & 852 & 0.39 & 0.38 \\
+U.S., 1947--2017 & Huber--Ridge, penalized intercept & 852 & 1.04 & 1.16 \\
+U.S., 1947--2017 & RSZ combination & 852 & 1.36 & 1.26 \\
+Five markets, SR & Huber--Ridge, fixed cutoff & 293 & 11.17 & \multicolumn{1}{c}{--} \\
+Five markets, SR & Huber--Ridge, tuned cutoff & 293 & 14.04 & \multicolumn{1}{c}{--} \\
+JST, 1892--2020 & Level control vs. PM & 129 & 1.77 & 1.79 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: Smallest true gain detected by a one-sided 5\% test with 80\% power, in percentage points of LA-$R^2$. N is the number of forecast dates (U.S. and five markets: months; JST: years). Newey--West standard errors with a Bartlett kernel and 6 lags (U.S.), 23 lags (five markets) and 4 lags (JST). Block bootstrap with blocks of 24 months (U.S.) and 5 years (JST). The JST value was computed before the forecasting models were run, from the losses of the prevailing mean and the level control.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Level--timing split forecasts}
+
+A direct test of timing keeps the timing part of each method and replaces its level by the level control (Section~\ref{sec:control}). The main test uses the seven predictors of \citet{GoyalWelchZafirov2024} that are available from 1927 to 2017. Pooled over the 13 families, the LA-$R^2$ of the split forecasts is $-0.15\%$ with a 95\% interval of $[-0.75, 0.56]$, and the minimum detectable effect is 0.85. This does not support timing under the rule set in advance, although the interval does not rule out a small gain. On the twelve original predictors the LA-$R^2$ is $-0.45\%$ $[-1.12, 0.18]$. In the five markets the pooled value is $0.48\%$ $[-6.18, 7.13]$. In the JST panel it is $-15.36\%$ $[-47.56, 0.21]$. If the war years are excluded from the evaluation, it is $-0.42\%$ $[-1.18, 0.23]$. None of these values is significantly positive. For the JST data without war years, however, the encompassing test against the control has a $p$-value of 0.02, so the evidence there is mixed.
+
+\subsection{Normal periods, other losses and other robust estimators}
+
+In the U.S. months outside the crisis phases, Huber is not worse than OLS. The gain is 0.84\% with a 95\% interval of $[-0.22, 2.05]$, and the level part is 0.78. In the five markets, Huber beats OLS in normal periods by 0.96\% with the short rate, which is not significant ($[-0.01, 2.00]$), and by 2.27\% $[0.22, 5.11]$ with the dividend yield. These five-market intervals use the original bootstrap blocks. A fixed-cutoff Huber--Ridge forecast with all three predictors beats the matching ridge forecast by 2.16\% $[0.13, 4.62]$. This last gain comes through the slope, while the level part is $-0.98$, so not every significant gain of a robust forecast is a level effect. The source of the two Huber gains over OLS was not decomposed. The negative effect of the Huber level in normal years is specific to the JST data, where the level moves down.
+
+The Huber loss targets a functional between the median and the mean in many cases, so it might do better under absolute error than under squared error. The reduction in mean absolute error of Huber relative to OLS is positive in all four main samples. Its interval lies above zero in the two U.S. samples, with 0.86\% $[0.12, 1.64]$ and 0.91\% $[0.19, 1.62]$. The share of correctly predicted signs is higher for Huber than for OLS in the U.S. data, but this is mostly mechanical. An upward level shift produces more positive forecasts, and about 60\% of the months have positive excess returns. A forecast that is always positive has a hit rate of 60.0\% and 60.2\% in the two U.S. samples, and Huber has 60.0\% and 59.7\%.
+
+Least absolute deviations and the Welsch loss move the level in the same direction as the Huber loss. In the five markets the level part is larger than the total difference for all three losses, because the slope part partly offsets it. In the U.S. data with a free intercept, the level part is between 97.8\% and 99.3\% of the total difference. The criterion set in advance for these two losses was not met in any of the four combinations of loss and sample.
+
+\subsection{Can the level effect be used in real time?}
+
+The level shift helps when the least squares forecast is too low in the evaluation period and hurts when it is too high. I test a rule that uses Huber when the average error of OLS over the recent past is positive and OLS otherwise. The recent past is 60 months in the U.S. and the five markets and 10 years in the JST data. Relative to Huber, the rule gains 0.02\% $[-0.56, 0.51]$ in the U.S., loses 0.50\% $[-1.30, -0.04]$ in the five markets and gains 0.21\% $[-0.75, 0.91]$ in the JST data. Recent errors do not predict when the level shift will help.
+
+\subsection{Other checks}
+
+The main conclusion does not depend on the vintage. On the 2025 vintage, as on the 2017 vintage, no family has an LA-$R^2$ or a CER gain over the level control with an interval above zero. The share of each family's gain that the control reproduces does depend on the vintage. The hold-out from 2018 to 2025 has only 96 months. In it, the seven families compared (OLS, the four ridge and Huber--Ridge versions, CT and RSZ) all have LA-$R^2$ intervals that include zero.
+
+A similar level effect appears in forecasts of monthly U.S. stock variance, where the distribution has a heavy right tail. For the log of the variance, the Huber level moves down in every window. The gain of Huber over OLS is 0.68\% $[-0.02, 1.25]$, and 0.61 percentage points of it come from the level. This gain is concentrated in 1947--1982 and is negative from 1983 to 2017 ($-0.11\%$). For the variance in levels, the slope part is larger, at about 44\% of the gain, and the gain remains positive after 1983.

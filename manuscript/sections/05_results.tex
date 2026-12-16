@@ -1,0 +1,218 @@
+\section{Results}\label{sec:results}
+
+\subsection{Replication of Hao and Wang (2023)}
+
+Table~\ref{tab:replication} compares the average out-of-sample $R^2$ of Huber--Ridge across the twelve predictors with the published value. With the penalized intercept and a 12-month validation window, the replication gives 0.46\% on the 2017 vintage and 0.47\% on the 2025 vintage, against 0.55\% in \citet{HaoWang2023}. The sign agrees with the published table for ten of twelve predictors in both vintages. On the 2025 vintage, the test of \citet{ClarkWest2007} rejects equal accuracy with the prevailing mean at the 5\% level for ten predictors. The replication meets the criterion set in advance for Huber--Ridge: an average within 0.30 percentage points of the published value and at least seven matching signs. The OLS average is $-0.47\%$, against $-0.48\%$ published. The component models differ more. The averages for ridge ($+0.28\%$) and Huber ($+0.23\%$) are above the published values ($+0.06\%$ and $-0.27\%$), and single Huber values differ by up to one percentage point (Table~\ref{tab:bypredictor}). This is consistent with the substitute tuning grid.
+
+Two changes reduce the gain. With a free intercept, the average $R^2$ is 0.15\% on the 2017 vintage and 0.17\% on the 2025 vintage. The difference to the penalized version is 0.30 percentage points on the 2025 vintage, with a 95\% interval of $[-0.31, 0.96]$, so it is not significant. With a 24-month validation window, both versions have negative averages: $-0.37\%$ with the penalized and $-0.27\%$ with the free intercept. The ranking of the two versions therefore depends on the validation window. In the descriptive hold-out from 2018 to 2025, the average for Huber--Ridge is $-1.86\%$ and for OLS $-0.96\%$.
+
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{Replication of Hao and Wang (2023): average out-of-sample $R^2$ of Huber--Ridge}\label{tab:replication}
+\begin{tabular}{@{}l c S[table-format=-1.2] S[table-format=-1.2]@{}}
+\toprule
+Data & Validation (months) & \multicolumn{1}{c}{Penalized intercept} & \multicolumn{1}{c}{Free intercept} \\
+\midrule
+Published (Table 2) & 12 & 0.55 & \multicolumn{1}{c}{--} \\
+Goyal--Welch 2017 & 12 & 0.46 & 0.15 \\
+Goyal--Welch 2017 & 24 & -0.37 & -0.27 \\
+Goyal--Welch 2025 & 12 & 0.47 & 0.17 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: U.S. monthly data, out-of-sample period January 1947 to December 2017. Average of the out-of-sample $R^2$ (in \%) over twelve univariate forecasts, relative to the prevailing mean.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Where the gain over OLS comes from}
+
+Table~\ref{tab:decomposition} applies equation~\eqref{eq:threeparts} to the difference between the Huber--Ridge and OLS forecasts, averaged over predictors and months. On the 2025 vintage with 12-month validation, the intercept penalty lowers the forecast by 0.115 percentage points per month (95\% interval $[-0.137, -0.093]$). The Huber loss raises the level by 0.203 $[0.165, 0.240]$. The slope part adds 0.081 $[0.044, 0.118]$. The total difference is 0.168 percentage points per month. The same pattern holds on the 2017 vintage and with 24-month validation. In the free-intercept version, the penalty part is zero by Proposition~\ref{prop:ridge}, the Huber level part is 0.215 and the slope part is 0.067.
+
+The two level parts have opposite signs, and each is larger in absolute value than the slope part. Their sum is $+0.088$ percentage points per month, about the same size as the slope part of $+0.081$. About half of the difference between the Huber--Ridge and the OLS forecast is therefore a shift in level, and this shift is the net result of two larger effects that offset each other. The other half is a change in the slope, so Huber--Ridge does change the timing of the forecast relative to OLS. Section~\ref{sec:levelcontrol} asks whether the forecasts beat a forecast without the predictor.
+
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{Decomposition of the Huber--Ridge forecast relative to OLS}\label{tab:decomposition}
+\begin{tabular}{@{}l c l S[table-format=-1.2] c@{}}
+\toprule
+Vintage & Validation (months) & Part & \multicolumn{1}{c}{Estimate} & 95\% interval \\
+\midrule
+2017 & 12 & (a) Intercept penalty & -0.11 & \CI{-0.14}{-0.09} \\
+ &  & (b) Huber level & 0.20 & \CI{0.16}{0.24} \\
+ &  & (c) Slope & 0.08 & \CI{0.04}{0.12} \\
+\addlinespace[3pt]
+2017 & 24 & (a) Intercept penalty & -0.11 & \CI{-0.14}{-0.09} \\
+ &  & (b) Huber level & 0.18 & \CI{0.14}{0.23} \\
+ &  & (c) Slope & 0.07 & \CI{0.04}{0.11} \\
+\addlinespace[3pt]
+2025 & 12 & (a) Intercept penalty & -0.12 & \CI{-0.14}{-0.09} \\
+ &  & (b) Huber level & 0.20 & \CI{0.16}{0.24} \\
+ &  & (c) Slope & 0.08 & \CI{0.04}{0.12} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: U.S. monthly data, 1947--2017. Parts of equation~\eqref{eq:threeparts}, penalized-intercept Huber--Ridge minus OLS, in percentage points per month, averaged over twelve predictors and all months. Intervals from a 24-month calendar block bootstrap.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Forecast families against the level control}\label{sec:levelcontrol}
+
+Table~\ref{tab:families} compares 13 forecast families with the level control on the 2017 vintage. The control has an out-of-sample $R^2$ of 0.25\% against the prevailing mean. It uses no predictor. Its only choice is the weight on the prevailing mean. On the 2025 vintage, the control chooses a weight of one in 500 of 852 months and a weight of zero in 256 months.
+
+The penalized-intercept Huber--Ridge forecast has an $R^2$ of 0.46\% and an LA-$R^2$ of 0.21\% with a 95\% interval of $[-0.59, 1.24]$. The highest LA-$R^2$ is 0.52\% for TWLS, with an interval of $[-0.60, 1.73]$. Lasso and elastic net are significantly worse than the control. No family has an LA-$R^2$ interval entirely above zero. The same holds for the CER gain over the control, and it holds on both vintages. For Huber--Ridge, the CER gain is 1.48 percentage points per year over the prevailing mean and 0.52 over the control.
+
+The encompassing test gives a less clear picture. It asks whether a combination of the control and the family forecast is more accurate than the control alone. The test statistic is linear in the forecast errors. For the families that are fitted separately for each predictor, it therefore tests the equal-weight average of the twelve forecasts against the control. At the 5\% level, the test finds information beyond the control for four families: ridge with a penalized intercept ($p = 0.02$), Huber--Ridge with a penalized intercept ($p = 0.02$), Huber--Ridge with a free intercept ($p = 0.04$) and TWLS ($p = 0.02$).
+
+Two classification rules were set in advance. The first classifies a family as level-dominated if the control reproduces at least half of its gain and its LA-$R^2$ interval includes zero. The rule is met if at least two thirds of the families with a positive $R^2$ are level-dominated. On the 2017 vintage, six of the eight families meet it, so the rule is met. On the 2025 vintage, four of eight do, so it is not met. The second rule, applied to seven families on the 2025 vintage, gave a mixed result: two families were classified as level-dominated, one as not level-dominated and four as undecided. The family classified as not level-dominated is penalized-intercept Huber--Ridge. Its gain beyond the control is 0.24 percentage points, or 52\% of its gain over the prevailing mean. With the wide grid, which allows the control to raise the level, this share falls to 27\%.
+
+These results do not show that the timing parts are zero. The minimum detectable LA-$R^2$ is 1.16 percentage points for Huber--Ridge and 1.26 for the combination of \citet{RapachStraussZhou2010} (Section~\ref{sec:robust}). Both are about twice the published gain of Huber--Ridge over the prevailing mean. The U.S. data therefore cannot separate the level and timing parts of a gain of this size. What the results show is that the reported gains over the prevailing mean are not, on their own, evidence of timing. A forecast that does not use the predictor reaches an accuracy that cannot be distinguished from them.
+
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{Forecast families relative to the level control}\label{tab:families}
+\begin{tabular}{@{}l S[table-format=-1.2] S[table-format=-1.2] c S[table-format=-1.2] S[table-format=-1.2] S[table-format=1.2]@{}}
+\toprule
+Family & \multicolumn{1}{c}{$R^2_{\mathrm{OOS}}$} & \multicolumn{1}{c}{LA-$R^2$} & 95\% interval & \multicolumn{1}{c}{\shortstack{CER vs.\\PM}} & \multicolumn{1}{c}{\shortstack{CER vs.\\control}} & \multicolumn{1}{c}{\shortstack{HLN\\$p$}} \\
+\midrule
+OLS & -0.48 & -0.73 & \CI{-1.68}{0.20} & -0.24 & -1.21 & 0.07 \\
+Ridge, penalized intercept & 0.25 & -0.00 & \CI{-0.28}{0.33} & 0.95 & -0.01 & 0.02 \\
+Ridge, free intercept & 0.19 & -0.06 & \CI{-0.84}{0.75} & 0.63 & -0.33 & 0.07 \\
+Huber--Ridge, penalized intercept & 0.46 & 0.21 & \CI{-0.59}{1.24} & 1.48 & 0.52 & 0.02 \\
+Huber--Ridge, free intercept & 0.15 & -0.10 & \CI{-1.28}{1.24} & 0.76 & -0.20 & 0.04 \\
+CT & -0.22 & -0.47 & \CI{-1.51}{0.56} & -0.24 & -1.21 & 0.10 \\
+RSZ & 0.52 & 0.28 & \CI{-0.68}{1.26} & 0.69 & -0.27 & 0.07 \\
+Lasso & -4.13 & -4.38 & \CI{-7.26}{-1.76} & 0.01 & -0.96 & 0.85 \\
+Elastic net & -4.11 & -4.37 & \CI{-7.24}{-1.74} & 0.01 & -0.95 & 0.85 \\
+PLS & -1.28 & -1.53 & \CI{-4.80}{1.42} & 2.57 & 1.60 & 0.07 \\
+PCA & 0.05 & -0.19 & \CI{-2.06}{1.54} & 0.66 & -0.30 & 0.09 \\
+SOP & 0.49 & 0.25 & \CI{-1.19}{1.74} & 0.53 & -0.44 & 0.06 \\
+TWLS & 0.77 & 0.52 & \CI{-0.60}{1.73} & 1.79 & 0.83 & 0.02 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: U.S. monthly data, 2017 vintage, 1947--2017. $R^2_{\mathrm{OOS}}$ is relative to the prevailing mean (PM), LA-$R^2$ relative to the level control; both in \%. The control has $R^2_{\mathrm{OOS}} = 0.25\%$. CER differences in percentage points per year, $\gamma = 3$. Intervals from a 24-month calendar block bootstrap. HLN $p$: one-sided $p$-value of the encompassing test of \citet{HarveyLeybourneNewbold1998} that the control encompasses the family forecast. For families fitted separately for each predictor, the encompassing test applies to the equal-weight average of the twelve forecasts. Lasso, elastic net, PLS, PCA, SOP and TWLS are adaptations of the original methods (Section~\ref{sec:data}).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{The Huber level shift across markets}
+
+Proposition~\ref{prop:huber} says that the Huber level is the Huber location of the slope-adjusted returns. Table~\ref{tab:mechanism} tests this in each data set. For every estimation window, I compute the shift of the Huber location of the residuals of the matched least squares or ridge fit. I compare it with the realized difference between the robust and the least squares level. The table reports the slope and the $R^2$ of a regression of the realized shift on the computed shift. A slope of one and an $R^2$ of one mean that the computed shift explains the realized shift exactly.
+
+In the U.S. data, the slope is 0.96 with an $R^2$ of 0.93 for the main, penalized-intercept version. For the free-intercept version it is 0.98 with an $R^2$ of 0.99. This second value was computed after an audit found an error in the first implementation (Appendix~\ref{app:protocols}). The average realized shift is 0.20 percentage points per month for the penalized-intercept version and 0.21 for the free-intercept version. It is positive, as expected for returns with a heavier left tail. In the five markets the slopes are 1.06 and 1.14 with $R^2$ values of 0.98 and 0.96, and the average shifts are 0.26 and 0.34 percentage points per three months. In these data the slope part of the forecast difference partly offsets the level part. In the short-rate design the total difference between the Huber--Ridge and the ridge forecast is 0.164 percentage points per three months, less than the level part of 0.26.
+
+In the JST data the sign is reversed. The average shift is $-1.29$ percentage points per year for Huber relative to OLS, and $-1.02$ and $-1.26$ for the two Huber--Ridge versions. In the crash analysis of Section~\ref{sec:crises}, it is $-1.21$ in normal years and $-1.57$ after crashes. The slopes of the location regression are between 0.99 and 1.02, with $R^2$ values between 0.97 and 0.99. The sign of the shift agrees with the sign of the tail imbalance in the numerator of equation~\eqref{eq:onestep} in 98.9\% of the 6,955 windows with a nonzero shift for the free-intercept Huber--Ridge forecast. The negative shift is consistent with the convexity effect described in Section~\ref{sec:framework}: simple annual returns have a heavier right tail, so their Huber location lies below their mean. Section~\ref{sec:convexity} measures this relation directly.
+
+The close fit is not a test of forecasting ability. It confirms that the level shift is the quantity described by Propositions~\ref{prop:huber} and~\ref{prop:onestep}. It uses the residuals of the same window, so it describes the shift once the window is known. Two versions that predict the shift from a parametric model of the residuals (a skewed-$t$ distribution) or from a fixed measure of asymmetry did not meet the thresholds set in advance. The one-step formula~\eqref{eq:onestep} differs from the exact Huber location by a mean absolute error of 0.002 percentage points in the U.S. data and 0.009 in the five markets.
+
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{The Huber level shift and the Huber location of the residuals}\label{tab:mechanism}
+\begin{tabular}{@{}l l S[table-format=-1.2] S[table-format=-1.2] S[table-format=-1.2]@{}}
+\toprule
+Sample & Comparison & \multicolumn{1}{c}{Slope} & \multicolumn{1}{c}{$R^2$} & \multicolumn{1}{c}{Mean shift} \\
+\midrule
+U.S. & Huber--Ridge vs. ridge, penalized intercept & 0.96 & 0.93 & 0.20 \\
+U.S. & Huber--Ridge vs. ridge, free intercept & 0.98 & 0.99 & 0.21 \\
+\addlinespace[3pt]
+Five markets, SR & Huber--Ridge vs. ridge & 1.06 & 0.98 & 0.26 \\
+Five markets, DY, EY, SR & Huber--Ridge vs. ridge & 1.14 & 0.96 & 0.34 \\
+\addlinespace[3pt]
+JST & Huber vs. OLS & 1.02 & 0.97 & -1.29 \\
+JST & Huber--Ridge vs. ridge, penalized intercept & 1.01 & 0.99 & -1.02 \\
+JST & Huber--Ridge vs. ridge, free intercept & 0.99 & 0.99 & -1.26 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: Slope and $R^2$ of a regression, with intercept, of the realized level shift on the computed Huber location shift, over all estimation windows (U.S.: 10,224; five markets: 1,465; JST: 6,956). For the U.S. and the five markets the location is the exact root of the Huber equation for the residuals of the matched ridge fit at a fixed slope; for the JST data it is the one-step formula~\eqref{eq:onestep}. In the five markets the realized shift is the level difference between separately tuned Huber--Ridge and ridge forecasts. Mean shift: average realized level shift in percentage points per forecast period (U.S.: month; five markets: three months; JST: year).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Crises and normal periods}\label{sec:crises}
+
+Robust forecasts are often motivated by crises. Table~\ref{tab:crises} splits the gain of Huber over OLS into the twelve months before each U.S. crisis, the crisis itself and the twelve months after it. The gain is the percentage reduction in mean squared error relative to OLS. On the Shiller--FRED data, the gain after crises is 6.15\% with a 95\% interval of $[-0.45, 8.87]$. The level part contributes 5.95 percentage points of this gain, with an interval of $[2.42, 11.78]$ that lies above zero. This is 96.8\% of the point estimate. On the 2025 Goyal--Welch data, the gain after crises is 4.21\% $[0.17, 9.02]$, and the level part is 3.80 $[0.19, 8.11]$, or 90.2\%. Three caveats apply. The total post-crisis gain on the Shiller--FRED data has an interval that includes zero. The estimate rests on three episodes, and the COVID-19 episode accounts for 78.4\% of the point estimate. The estimator is a plain Huber regression, not Huber--Ridge. Before and during crises the gains are small and not significant.
+
+The JST data cover 16 countries and 129 years, with 176 post-crash country--years. Here the Huber forecast is not better than OLS after crashes: the gain is $-3.32\%$ with an interval of $[-7.97, 2.11]$. In normal years it is significantly worse, with a gain of $-3.19\%$ $[-5.24, -0.81]$, and the level part is $-2.73$ $[-4.10, -1.08]$. The free-intercept Huber--Ridge forecast is also worse than ridge in normal years, by $-2.24\%$ $[-3.84, -0.39]$. The U.S. post-crisis gain therefore does not carry over to the long international panel. In the crisis and JST analyses, where the gain or loss is significant (in the U.S. post-crisis phase on the Goyal--Welch data and in JST normal years), it comes through the level. Section~\ref{sec:robust} reports an exception in the five markets.
+
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{Gain of Huber over OLS around crises}\label{tab:crises}
+\begin{tabular}{@{}l l S[table-format=-1.2] c S[table-format=-1.2] c@{}}
+\toprule
+Data & Phase & \multicolumn{1}{c}{Gain} & 95\% interval & \multicolumn{1}{c}{Level part} & 95\% interval \\
+\midrule
+Shiller--FRED & Before & 1.17 & \CI{-0.94}{10.10} & 1.45 & \CI{-0.09}{7.50} \\
+Shiller--FRED & During & -1.77 & \CI{-36.02}{3.40} & -1.64 & \CI{-32.40}{3.24} \\
+Shiller--FRED & After & 6.15 & \CI{-0.45}{8.87} & 5.95 & \CI{2.42}{11.78} \\
+\addlinespace[3pt]
+Goyal--Welch 2025 & Before & -0.56 & \CI{-36.67}{13.09} & -0.14 & \CI{-39.05}{7.03} \\
+Goyal--Welch 2025 & During & -2.10 & \CI{-4.48}{0.80} & -1.97 & \CI{-4.48}{0.72} \\
+Goyal--Welch 2025 & After & 4.21 & \CI{0.17}{9.02} & 3.80 & \CI{0.19}{8.11} \\
+\addlinespace[3pt]
+JST, 16 countries & Post-crash & -3.32 & \CI{-7.97}{2.11} & -1.97 & \CI{-4.19}{1.26} \\
+JST, 16 countries & Normal years & -3.19 & \CI{-5.24}{-0.81} & -2.73 & \CI{-4.10}{-1.08} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: Gain is the reduction in mean squared error of Huber relative to OLS, in \%; the level part is its contribution in percentage points. U.S.: monthly data, three crises (2000--2002, 2007--2009, 2020), twelve months before and after; 12-month block bootstrap. JST: annual data, 1892--2020; 5-year block bootstrap.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Convexity and a direct estimate of the level}\label{sec:convexity}
+
+For simple annual returns, Section~\ref{sec:framework} predicts that the Huber location lies below the mean by an amount that rises with the variance. Table~\ref{tab:convexity} tests this across the JST countries for housing, government bonds and equity. For each country and asset I compute the difference between the Huber location and the mean of simple annual excess returns and regress it on half the variance. With housing and bonds pooled, the Theil--Sen slope is $-0.88$ with a 95\% interval of $[-1.90, -0.14]$. Under the decision rule set in advance, this is partial support: the slope lies in the range of $-1.5$ to $-0.5$, but the rank correlation of $-0.38$ falls just short of the threshold of $-0.4$. The slopes for housing and bonds alone are $-1.53$ and $-0.55$. The slope is $-0.81$ for equity and $-0.91$ for equity without Germany, whose 1922 return dominates the variance. Out of sample, a forecast equal to the Huber location of past simple equity excess returns is on average 2.43 percentage points per year lower than the prevailing mean, with an interval of $[2.08, 2.78]$. Without Germany the difference is 1.30.
+
+If the level is what matters, it can be estimated directly. I compare two estimators with the prevailing mean. The lognormal mean correction (LMC) is $\exp(\bar r + s^2/2) - 1$, where $\bar r$ and $s^2$ are the mean and variance of past log excess returns. The convexity-corrected robust mean (CRM) replaces $\bar r$ by the Huber location of the log returns. With a rolling 30-year window and housing and bonds pooled, CRM reduces the mean squared error relative to the prevailing mean by 0.98\% $[0.09, 2.21]$ and LMC by 0.82\% $[0.17, 1.53]$. The point gain of LMC is 84\% of that of CRM, and the difference between the two is 0.15 percentage points with an interval of $[-0.44, 0.99]$, so the robust part adds no significant gain. A Huber location of simple returns without the correction gives $-0.07\%$.
+
+These gains should be read with care. They average the relative gains of country--asset cells. If instead the losses are pooled with equal weight for each calendar year, the gain of CRM is 0.57\% with an interval of $[-0.10, 1.27]$. With an expanding window the gains are 0.41\% for CRM, with an interval of $[-0.43, 1.43]$, and 0.38\% for LMC. The rolling 30-year design was specified after the expanding result was known. For monthly U.S. equity returns, CRM does not beat the expanding prevailing mean, with a gain of $-0.63\%$ $[-1.41, 0.16]$. A possible reason is that monthly returns have a small variance, so the convexity correction is small, while the rolling window discards data. I did not test this explanation.
+
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{Convexity and direct estimates of the level}\label{tab:convexity}
+\begin{tabular}{@{}l S[table-format=-1.2] S[table-format=-1.2] S[table-format=-1.2] S[table-format=-1.2]@{}}
+\toprule
+Sample & \multicolumn{1}{c}{\shortstack{Theil--Sen\\slope}} & \multicolumn{1}{c}{CRM gain} & \multicolumn{1}{c}{LMC gain} & \multicolumn{1}{c}{Huber gain} \\
+\midrule
+JST housing and bonds & -0.88 & 0.98 & 0.82 & -0.07 \\
+ & \multicolumn{1}{c}{\footnotesize \CI{-1.90}{-0.14}} & \multicolumn{1}{c}{\footnotesize \CI{0.09}{2.21}} & \multicolumn{1}{c}{\footnotesize \CI{0.17}{1.53}} & \multicolumn{1}{c}{\footnotesize \CI{-0.85}{0.98}} \\
+\addlinespace[3pt]
+JST equity & -0.81 & 0.90 & 0.42 & 0.34 \\
+ & & \multicolumn{1}{c}{\footnotesize \CI{0.32}{5.19}} & \multicolumn{1}{c}{\footnotesize \CI{0.18}{3.87}} & \multicolumn{1}{c}{\footnotesize \CI{-0.75}{5.24}} \\
+\addlinespace[3pt]
+JST housing & -1.53 & 1.51 & 1.36 & 0.24 \\
+ & & \multicolumn{1}{c}{\footnotesize \CI{0.13}{3.64}} & \multicolumn{1}{c}{\footnotesize \CI{0.11}{2.65}} & \multicolumn{1}{c}{\footnotesize \CI{-1.21}{2.26}} \\
+\addlinespace[3pt]
+JST bonds & -0.55 & 0.44 & 0.29 & -0.38 \\
+ & & \multicolumn{1}{c}{\footnotesize \CI{-0.56}{1.37}} & \multicolumn{1}{c}{\footnotesize \CI{0.08}{0.52}} & \multicolumn{1}{c}{\footnotesize \CI{-1.22}{0.45}} \\
+\addlinespace[3pt]
+U.S. monthly equity & \multicolumn{1}{c}{--} & -0.63 & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} \\
+ & & \multicolumn{1}{c}{\footnotesize \CI{-1.41}{0.16}} & & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: Theil--Sen slope of the difference between the Huber location and the mean of simple annual excess returns on half their variance, across countries. Gains are reductions in mean squared error relative to the prevailing mean, in \%, with 95\% intervals below. JST gains: rolling 30-year window, 5-year block bootstrap; the Theil--Sen slopes use all available years. U.S.: rolling 360-month window against the expanding prevailing mean, 1947--2017; in the first 120 forecast months the window contains 240 to 359 months. CRM: convexity-corrected robust mean. LMC: lognormal mean correction.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
