@@ -6,6 +6,8 @@
 
 \paragraph{Conflict of interest.} The author declares no conflict of interest.
 
+\paragraph{Use of LLM assistants.} See Appendix~\ref{app:llm}.
+
 \section{Proofs}\label{app:proofs}
 
 The ridge objective is $\sum_{i=1}^n (y_{i+1} - a - b x_i)^2 + \lambda(a^2 + b^2)$ in the penalized-intercept version and $\sum_{i=1}^n (y_{i+1} - a - b x_i)^2 + \lambda b^2$ in the free-intercept version. Other scalings of the loss or the penalty, such as the factor $\tfrac12$ in \citet{HaoWang2023}, change only the value of $\lambda$.
@@ -20,7 +22,7 @@ The ridge objective is $\sum_{i=1}^n (y_{i+1} - a - b x_i)^2 + \lambda(a^2 + b^2
 
 \section{Protocols, deviations and corrections}\label{app:protocols}
 
-The replication of \citet{HaoWang2023} was the first analysis. Each later analysis has a protocol file with a time stamp that fixes the sample, the methods, the tests and the decision rule. The protocols were written before the forecasts were computed, with two exceptions: the crisis analysis (item 9) and the decision rule for the normal periods (item 7). The main results were then checked with independent code, whose scope is listed below. This appendix lists the deviations from the protocols and the errors found during verification.
+The replication of \citet{HaoWang2023} was the first analysis. Each later analysis has a protocol file with a time stamp that fixes the sample, the methods, the tests and the decision rule. The protocols were written before the forecasts were computed, with two exceptions: the decision rule for the normal periods (item 5) and the crisis analysis (item 7). The main results were then checked with independent code, whose scope is listed below. This appendix lists the methodological deviations from the protocols and the errors in computations that affected reported numbers. Corrections of internal working reports that did not affect the computations are not listed.
 
 \subsection{Deviations and corrections}
 
@@ -28,15 +30,11 @@ The replication of \citet{HaoWang2023} was the first analysis. Each later analys
 \item \emph{Replication inputs.} The tuning grid in the online appendix of \citet{HaoWang2023} was not available. I used the grid in Section~\ref{sec:data}. The 2017 data come from a research mirror whose last edit is dated November 2018. I could not confirm that it is the file used by \citet{HaoWang2023}. The replication met a criterion set in advance: an average within 0.30 percentage points of 0.55\% and at least seven matching signs.
 \item \emph{U.S. location fit, free intercept.} The first implementation of the location fit for the free-intercept version gave a slope of 0.64 and an $R^2$ of 0.29. An audit of 15 windows found that the location had been computed incorrectly, although the saved penalties, cutoffs and level shifts were correct. After the correction the slope is 0.98 and the $R^2$ 0.99. The paper reports the corrected values. The cause of the original error at the level of individual rows could not be recovered.
 \item \emph{Power simulation.} The original protocol for the power simulation did not specify how an independent first-order autoregressive signal produces a positive expected gain. The independent check added an explicit component that improves the forecast. The simulated power values of the two versions therefore do not match exactly. The analytical minimum detectable effects match.
-\item \emph{Direction of the JST level shift.} A first report described the Huber level shift in the JST data as upward. It is downward. The numbers were not affected.
-\item \emph{German extreme year.} A first report named 1923 as the extreme year for Germany. The 1923 excess return is missing because the bill rate is missing, and the extreme year in the data is 1922.
 \item \emph{Horizon test.} In a test of the convexity effect across return horizons in U.S. data, the bootstrap used overlapping blocks, while the protocol specified non-overlapping blocks. The recomputation with non-overlapping blocks does not change the decision, which was that the effect was not confirmed.
 \item \emph{Normal periods.} For the U.S. normal periods, the independent check computed the level part at the exact training mean of the predictor and found 0.778 instead of 0.789 percentage points. The paper reports 0.78. The saved protocol file for this analysis does not confirm that the decision rule was fixed before the computation.
 \item \emph{Convexity-corrected forecasts.} The positive interval for CRM relative to the prevailing mean refers to the average of normalized country--asset cells. With equal weights for calendar years it is $[-0.10, 1.27]$. The rolling 30-year design was specified after the result for the expanding window was known.
 \item \emph{Crisis phases.} The point estimates of the gains around U.S. crises come from a script written before the protocol. The protocol added the decomposition into level and slope parts and the bootstrap intervals. All 36 phase rows of the original script were reproduced.
 \item \emph{Random seeds.} Some protocols did not record the random seed or the exact normalization of the bootstrap. The verification recovered them from the saved numbers.
-\item \emph{Rounding.} Three numbers in internal reports were rounded incorrectly ($4.28$, $0.39$ and $-1.42$ instead of $4.27$, $0.38$ and $-1.41$). The paper uses the correct values.
-\item \emph{Label of the convexity gap.} An internal report labeled the value 2.43 as the Huber location minus the mean. It is the difference between the forecast errors of the Huber location and of the prevailing mean, so the Huber forecasts are lower by 2.43 percentage points per year.
 \item \emph{U.S. convexity-corrected benchmark.} In the first 120 out-of-sample months, the rolling 360-month window contains only 240 to 359 months of history.
 \item \emph{Normal periods with overlapping targets.} For the three-month horizon, forecasts whose target overlaps an excluded month are dropped, and the 24-month blocks of the bootstrap then join observations that are not adjacent in time. On the full calendar the U.S. interval is $[-0.23, 2.09]$, and the conclusion is the same.
 \item \emph{Crisis bootstrap.} For the post-crisis phase, 13,132 of 19,999 bootstrap draws contain all three episodes and are used.
@@ -94,4 +92,4 @@ Average & $-0.47$ / $-0.48$ & $0.28$ / $0.06$ & $0.23$ / $-0.27$ & $0.47$ / $0.5
 
 \section{Use of LLM assistants}\label{app:llm}
 
-I used LLM assistants as tools throughout this project, for example to write and debug analysis code, to re-run the analyses with independent code, and to help draft and edit the text. The research direction, the research question, and the choice of ideas and analyses came from me. I interpreted the results and checked all reported numbers against the result files and all references against the original papers. I take full responsibility for the content of this paper.
+I used LLM assistants as tools throughout this project, for example to write and debug analysis code, to re-run the analyses with independent code, and to draft and edit the text. The research direction and the research question came from me, and I chose which ideas and analyses to pursue. I interpreted the results and checked all reported numbers against the result files and all references against the original papers. I take full responsibility for the content of this paper.

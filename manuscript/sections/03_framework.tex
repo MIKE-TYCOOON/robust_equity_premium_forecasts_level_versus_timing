@@ -84,7 +84,7 @@ Parts (a) and (b) of equation~\eqref{eq:threeparts} do not use the current value
 \begin{equation}
 \text{LA-}R^2 = 1 - \frac{\sum_t e_{m,t}^2}{\sum_t e_{L^*,t}^2} .
 \end{equation}
-I call LA-$R^2$ the gain beyond the level control. The weight $w_t$ is at most one, so the control can shrink the prevailing mean but cannot raise it. An upward level shift, such as part (b) for U.S. returns, can therefore still contribute to a positive LA-$R^2$. A positive LA-$R^2$ is thus not sufficient evidence of timing. A negative LA-$R^2$ does not rule out timing either, because a method can have useful timing and a worse level than the control. As a sensitivity check I also use a wide grid with weights up to 1.5. To isolate timing, I form a level--timing split forecast that combines the level of the control with a shrunken timing part of method $m$,
+I call LA-$R^2$ the gain beyond the level control. The weight $w_t$ is at most one, so the control can shrink the prevailing mean but cannot raise it. An upward level shift, such as part (b) for U.S. returns, can therefore still contribute to a positive LA-$R^2$. A positive LA-$R^2$ is thus not sufficient evidence of timing. A negative LA-$R^2$ does not rule out timing either, because a method can have useful timing and a worse level than the control. As a sensitivity check I also use a wide grid with the weights $\{0.5, 0.75, 1, 1.25, 1.5\}$. To isolate timing, I form a level--timing split forecast that combines the level of the control with a shrunken timing part of method $m$,
 \begin{equation}
 f^{\text{LT}}_{m,t} = L^*_t + s_t \{ f_{m,t}(x_t) - f_{m,t}(\bar x) \},
 \end{equation}

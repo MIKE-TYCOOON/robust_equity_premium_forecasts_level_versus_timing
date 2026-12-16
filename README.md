@@ -17,7 +17,7 @@ Every linear forecast splits exactly into a level at the training mean of the pr
 
 | Folder | Contents |
 |---|---|
-| `manuscript/` | LaTeX source (main file and `sections/`) and PDF of the working paper |
+| `manuscript/` | LaTeX source (main file, `sections/`, `figures/` with the plotting script) and PDF of the working paper |
 | `us_replication_package_hao_and_wang_2023/` | Self-contained code that reproduces the U.S. replication, the level-slope decomposition, the level controls and the power calculations from public data |
 | `research_code/` | Scripts used for the remaining analyses, archived as they were run (see the README in that folder) |
 | `DATA_SOURCES_AND_LICENSES.md` | Where to download each data set, file checksums, and which data cannot be shared |

@@ -34,6 +34,8 @@ Table~\ref{tab:decomposition} applies equation~\eqref{eq:threeparts} to the diff
 
 The two level parts have opposite signs, and each is larger in absolute value than the slope part. Their sum is $+0.088$ percentage points per month, about the same size as the slope part of $+0.081$. About half of the difference between the Huber--Ridge and the OLS forecast is therefore a shift in level, and this shift is the net result of two larger effects that offset each other. The other half is a change in the slope, so Huber--Ridge does change the timing of the forecast relative to OLS. Section~\ref{sec:levelcontrol} asks whether the forecasts beat a forecast without the predictor.
 
+Figure~\ref{fig:decomposition} shows that the pattern is not driven by a few periods. In every trailing window, the Huber level part is positive, between about 0.1 and 0.35 percentage points per month, and the intercept penalty is negative, between about $-0.07$ and $-0.19$. The slope part moves more. It is close to zero or negative in the early 1950s and in the 1980s and reaches about 0.2 in the 1960s and around 2000.
+
 \begin{table}[H]
 \centering
 \small
@@ -63,6 +65,13 @@ Vintage & Validation (months) & Part & \multicolumn{1}{c}{Estimate} & 95\% inter
 \end{threeparttable}
 \end{table}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figure1_decomposition_over_time.pdf}
+\caption{Parts of the difference between the Huber--Ridge and the OLS forecast over time}\label{fig:decomposition}
+\begin{minipage}{\textwidth}\footnotesize Notes: U.S. monthly data, 2025 vintage, penalized-intercept Huber--Ridge with 12-month validation. Parts (a), (b) and (c) of equation~\eqref{eq:threeparts}, averaged over the twelve predictors and over trailing windows of 120 months (at least 60 months at the start), in percentage points per month.\end{minipage}
+\end{figure}
+
 \subsection{Forecast families against the level control}\label{sec:levelcontrol}
 
 Table~\ref{tab:families} compares 13 forecast families with the level control on the 2017 vintage. The control has an out-of-sample $R^2$ of 0.25\% against the prevailing mean. It uses no predictor. Its only choice is the weight on the prevailing mean. On the 2025 vintage, the control chooses a weight of one in 500 of 852 months and a weight of zero in 256 months.
@@ -71,7 +80,11 @@ The penalized-intercept Huber--Ridge forecast has an $R^2$ of 0.46\% and an LA-$
 
 The encompassing test gives a less clear picture. It asks whether a combination of the control and the family forecast is more accurate than the control alone. The test statistic is linear in the forecast errors. For the families that are fitted separately for each predictor, it therefore tests the equal-weight average of the twelve forecasts against the control. At the 5\% level, the test finds information beyond the control for four families: ridge with a penalized intercept ($p = 0.02$), Huber--Ridge with a penalized intercept ($p = 0.02$), Huber--Ridge with a free intercept ($p = 0.04$) and TWLS ($p = 0.02$).
 
+The two tests answer different questions, and the difference matters for families that are fitted predictor by predictor. LA-$R^2$ averages the losses of the twelve univariate forecasts, so it asks whether a typical single-predictor forecast beats the control. For these families, the gain is not significant. The encompassing test is linear in the forecast errors, so it evaluates the equal-weight average of the twelve forecasts. Its answer is that this aggregate signal contains some information that the control does not have. Neither result shows that a single predictor improves on a forecast without predictors.
+
 Two classification rules were set in advance. The first classifies a family as level-dominated if the control reproduces at least half of its gain and its LA-$R^2$ interval includes zero. The rule is met if at least two thirds of the families with a positive $R^2$ are level-dominated. On the 2017 vintage, six of the eight families meet it, so the rule is met. On the 2025 vintage, four of eight do, so it is not met. The second rule, applied to seven families on the 2025 vintage, gave a mixed result: two families were classified as level-dominated, one as not level-dominated and four as undecided. The family classified as not level-dominated is penalized-intercept Huber--Ridge. Its gain beyond the control is 0.24 percentage points, or 52\% of its gain over the prevailing mean. With the wide grid, which allows the control to raise the level, this share falls to 27\%.
+
+\paragraph{Why the main control cannot raise the level.} In the main specification the weight of the control is at most one, so the control can shrink the prevailing mean toward zero but cannot raise it. This choice was made before the forecasts were computed. A weight between zero and one shrinks the prevailing mean toward zero, the direction used by most shrinkage methods. A weight above one has no such interpretation: it extrapolates the historical mean upward. Because the Huber level in U.S. data moves up, however, the main control cannot absorb that part of the shift, so the gain beyond the main control tends to overstate timing. Table~\ref{tab:widegrid} therefore reports the results for both grids. The wide grid uses the weights $\{0.5, 0.75, 1, 1.25, 1.5\}$, so it can raise the level but cannot shrink it below one half. On the 2025 vintage, the wide control has an out-of-sample $R^2$ of 0.34\% instead of 0.23\%, and it chooses the largest weight in 416 of 852 months. The gain of penalized-intercept Huber--Ridge beyond the control falls from 0.24 to 0.13 percentage points, and the gain of the combination forecast from 0.30 to 0.18. The two grids differ at both ends, so this comparison mixes the effect of allowing a higher level with the effect of excluding a low one. Under the wide grid, the second classification rule finds four of seven families level-dominated and none not level-dominated.
 
 These results do not show that the timing parts are zero. The minimum detectable LA-$R^2$ is 1.16 percentage points for Huber--Ridge and 1.26 for the combination of \citet{RapachStraussZhou2010} (Section~\ref{sec:robust}). Both are about twice the published gain of Huber--Ridge over the prevailing mean. The U.S. data therefore cannot separate the level and timing parts of a gain of this size. What the results show is that the reported gains over the prevailing mean are not, on their own, evidence of timing. A forecast that does not use the predictor reaches an accuracy that cannot be distinguished from them.
 
@@ -106,9 +119,38 @@ TWLS & 0.77 & 0.52 & \CI{-0.60}{1.73} & 1.79 & 0.83 & 0.02 \\
 \end{threeparttable}
 \end{table}
 
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{Gain beyond the level control with the main and the wide grid of weights}\label{tab:widegrid}
+\begin{tabular}{@{}l S[table-format=-1.2] S[table-format=-1.2] S[table-format=-3.1] S[table-format=-1.2] S[table-format=-3.1]@{}}
+\toprule
+ & & \multicolumn{2}{c}{Main grid ($0 \le w \le 1$)} & \multicolumn{2}{c}{Wide grid ($0.5 \le w \le 1.5$)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Family & \multicolumn{1}{c}{$R^2_{\mathrm{OOS}}$} & \multicolumn{1}{c}{Beyond control} & \multicolumn{1}{c}{Share (\%)} & \multicolumn{1}{c}{Beyond control} & \multicolumn{1}{c}{Share (\%)} \\
+\midrule
+OLS & -0.47 & -0.70 & \multicolumn{1}{c}{--} & -0.82 & \multicolumn{1}{c}{--} \\
+Ridge, penalized intercept & 0.28 & 0.05 & 18.6 & -0.07 & -23.6 \\
+Ridge, free intercept & 0.21 & -0.01 & -6.7 & -0.13 & -62.1 \\
+Huber--Ridge, penalized intercept & 0.47 & 0.24 & 51.9 & 0.13 & 26.9 \\
+Huber--Ridge, free intercept & 0.17 & -0.06 & -36.1 & -0.18 & -106.7 \\
+CT & -0.23 & -0.45 & \multicolumn{1}{c}{--} & -0.57 & \multicolumn{1}{c}{--} \\
+RSZ & 0.53 & 0.30 & 57.0 & 0.18 & 34.7 \\
+\midrule
+Level control & 0.23 & & & 0.34 & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: U.S. monthly data, 2025 vintage, 1947--2017. $R^2_{\mathrm{OOS}}$ relative to the prevailing mean, in \%. Beyond control: $R^2_{\mathrm{OOS}}$ of the family minus $R^2_{\mathrm{OOS}}$ of the level control, in percentage points. Share: this difference as a percentage of the family's $R^2_{\mathrm{OOS}}$, shown only when the latter is positive. Main grid: $w \in \{0, 0.25, 0.5, 0.75, 1\}$. Wide grid: $w \in \{0.5, 0.75, 1, 1.25, 1.5\}$. In the last row, the columns give the $R^2_{\mathrm{OOS}}$ of the control.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
 \subsection{The Huber level shift across markets}
 
-Proposition~\ref{prop:huber} says that the Huber level is the Huber location of the slope-adjusted returns. Table~\ref{tab:mechanism} tests this in each data set. For every estimation window, I compute the shift of the Huber location of the residuals of the matched least squares or ridge fit. I compare it with the realized difference between the robust and the least squares level. The table reports the slope and the $R^2$ of a regression of the realized shift on the computed shift. A slope of one and an $R^2$ of one mean that the computed shift explains the realized shift exactly.
+Proposition~\ref{prop:huber} says that the Huber level is the Huber location of the slope-adjusted returns. Table~\ref{tab:mechanism} and Figure~\ref{fig:fit} test this in each data set. For every estimation window, I compute the shift of the Huber location of the residuals of the matched least squares or ridge fit. I compare it with the realized difference between the robust and the least squares level. The table reports the slope and the $R^2$ of a regression of the realized shift on the computed shift. A slope of one and an $R^2$ of one mean that the computed shift explains the realized shift exactly.
 
 In the U.S. data, the slope is 0.96 with an $R^2$ of 0.93 for the main, penalized-intercept version. For the free-intercept version it is 0.98 with an $R^2$ of 0.99. This second value was computed after an audit found an error in the first implementation (Appendix~\ref{app:protocols}). The average realized shift is 0.20 percentage points per month for the penalized-intercept version and 0.21 for the free-intercept version. It is positive, as expected for returns with a heavier left tail. In the five markets the slopes are 1.06 and 1.14 with $R^2$ values of 0.98 and 0.96, and the average shifts are 0.26 and 0.34 percentage points per three months. In these data the slope part of the forecast difference partly offsets the level part. In the short-rate design the total difference between the Huber--Ridge and the ridge forecast is 0.164 percentage points per three months, less than the level part of 0.26.
 
@@ -142,6 +184,13 @@ JST & Huber--Ridge vs. ridge, free intercept & 0.99 & 0.99 & -1.26 \\
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figure2_level_shift_fit.pdf}
+\caption{Realized level shift and computed Huber location shift}\label{fig:fit}
+\begin{minipage}{\textwidth}\footnotesize Notes: Each point is one estimation window. The solid line is the least squares fit, the dashed line the 45-degree line. Left: U.S., penalized-intercept Huber--Ridge against ridge. Middle: five markets, short-rate specification, Huber--Ridge against ridge. Right: JST, free-intercept Huber--Ridge against ridge, one-step formula. The axes are cut at the 0.2 and 99.8 percentiles, so a few points are not shown; the fits use all points.\end{minipage}
+\end{figure}
 
 \subsection{Crises and normal periods}\label{sec:crises}
 
