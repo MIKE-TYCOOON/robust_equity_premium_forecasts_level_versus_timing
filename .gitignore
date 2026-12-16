@@ -1,0 +1,29 @@
+# Data are never committed (see DATA_SOURCES_AND_LICENSES.md)
+*.xlsx
+*.xls
+*.csv
+*.parquet
+*.zip
+data/
+outputs/
+results_*/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+
+# System
+.DS_Store

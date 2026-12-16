@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{threeparttable}
+\usepackage{float}
+
+\sisetup{group-digits=false}
+\setlength{\tabcolsep}{5pt}
+\newcommand{\CI}[2]{\ensuremath{[\num{#1},\,\num{#2}]}}
+
+\title{}
+\author{Misha Lyashenko}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{Replication of Hao and Wang (2023)}
+\begin{tabular}{@{}l c S[table-format=-1.2] S[table-format=-1.2]@{}}
+\toprule
+Data source & Validation (months) & \multicolumn{1}{c}{Eq. (7)} & \multicolumn{1}{c}{Free intercept} \\
+\midrule
+Published Table 2 & \textemdash & 0.55 & \multicolumn{1}{c}{\textemdash} \\
+Goyal 2017 & 12 & 0.46 & 0.15 \\
+Goyal 2017 & 24 & -0.37 & -0.27 \\
+Goyal 2025 & 12 & 0.47 & 0.17 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: U.S. monthly, 1947--2017. Mean out-of-sample $R^2$ (\%).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{Decomposition of the HuberRidge forecast relative to OLS}
+\begin{tabular}{@{}l c l S[table-format=-1.2] c@{}}
+\toprule
+Goyal vintage & Validation (months) & Component & \multicolumn{1}{c}{Estimate} & 95\% CI \\
+\midrule
+2017 & 12 & Intercept penalty & -0.11 & \CI{-0.14}{-0.09} \\
+ &  & Huber level & 0.20 & \CI{0.16}{0.24} \\
+ &  & Slope & 0.08 & \CI{0.04}{0.12} \\
+\addlinespace[3pt]
+2017 & 24 & Intercept penalty & -0.11 & \CI{-0.14}{-0.09} \\
+ &  & Huber level & 0.18 & \CI{0.14}{0.23} \\
+ &  & Slope & 0.07 & \CI{0.04}{0.11} \\
+\addlinespace[3pt]
+2025 & 12 & Intercept penalty & -0.12 & \CI{-0.14}{-0.09} \\
+ &  & Huber level & 0.20 & \CI{0.16}{0.24} \\
+ &  & Slope & 0.08 & \CI{0.04}{0.12} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: U.S. monthly, 1947--2017. OLS, ordinary least squares.\\
+Shifts in percentage points per month, 95\% confidence intervals in brackets.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\clearpage
+
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{Forecasting families relative to a tuned level control}
+\begin{tabular}{@{}l S[table-format=-1.2] S[table-format=-1.2] S[table-format=-1.2] c S[table-format=-1.2] S[table-format=-1.2]@{}}
+\toprule
+Family & \multicolumn{1}{c}{$R^2_{\mathrm{OOS}}$} & \multicolumn{1}{c}{\shortstack{Control\\$R^2$}} & \multicolumn{1}{c}{LA-$R^2$} & 95\% CI & \multicolumn{1}{c}{\shortstack{CER vs.\\mean}} & \multicolumn{1}{c}{\shortstack{CER vs.\\control}} \\
+\midrule
+OLS & -0.48 & 0.25 & -0.73 & \CI{-1.68}{0.20} & -0.24 & -1.21 \\
+Ridge, Eq. (7) & 0.25 & 0.25 & -0.00 & \CI{-0.28}{0.33} & 0.95 & -0.01 \\
+Ridge, free intercept & 0.19 & 0.25 & -0.06 & \CI{-0.84}{0.75} & 0.63 & -0.33 \\
+HuberRidge, Eq. (7) & 0.46 & 0.25 & 0.21 & \CI{-0.59}{1.24} & 1.48 & 0.52 \\
+HuberRidge, free intercept & 0.15 & 0.25 & -0.10 & \CI{-1.28}{1.24} & 0.76 & -0.20 \\
+CT & -0.22 & 0.25 & -0.47 & \CI{-1.51}{0.56} & -0.24 & -1.21 \\
+RSZ & 0.52 & 0.25 & 0.28 & \CI{-0.68}{1.26} & 0.69 & -0.27 \\
+Lasso & -4.13 & 0.25 & -4.38 & \CI{-7.26}{-1.76} & 0.01 & -0.96 \\
+Elastic net & -4.11 & 0.25 & -4.37 & \CI{-7.24}{-1.74} & 0.01 & -0.95 \\
+PLS & -1.28 & 0.25 & -1.53 & \CI{-4.80}{1.42} & 2.57 & 1.60 \\
+PCA & 0.05 & 0.25 & -0.19 & \CI{-2.06}{1.54} & 0.66 & -0.30 \\
+SOP & 0.49 & 0.25 & 0.25 & \CI{-1.19}{1.74} & 0.53 & -0.44 \\
+TWLS & 0.77 & 0.25 & 0.52 & \CI{-0.60}{1.73} & 1.79 & 0.83 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: U.S., 1947--2017. $R^2$ (\%), CER (pp/yr). TWLS, time-dependent weighted least squares.\\
+Lasso, elastic net, PLS, PCA, SOP and TWLS are adapted to the univariate Goyal panel.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{Level shift across samples}
+\begin{tabular}{@{}l l S[table-format=-1.2] S[table-format=-1.2] S[table-format=-1.2]@{}}
+\toprule
+Sample & Forecast comparison & \multicolumn{1}{c}{\shortstack{Location\\fit: slope}} & \multicolumn{1}{c}{\shortstack{Location\\fit: $R^2$}} & \multicolumn{1}{c}{Mean shift} \\
+\midrule
+U.S. & HuberRidge vs. Ridge, Eq. (7) & 0.96 & 0.93 & \multicolumn{1}{c}{\textemdash} \\
+U.S. & HuberRidge vs. Ridge, free intercept & 0.98 & 0.99 & 0.23 \\
+U.S. & Huber vs. OLS & \multicolumn{1}{c}{\textemdash} & \multicolumn{1}{c}{\textemdash} & 0.23 \\
+\addlinespace[3pt]
+Five markets, short rate & HuberRidge vs. Ridge & 1.06 & 0.98 & 0.31 \\
+Five markets, full set & HuberRidge vs. Ridge & 1.14 & 0.96 & 0.41 \\
+\addlinespace[3pt]
+JST, normal years & Huber vs. OLS & 1.02 & 0.97 & -1.21 \\
+JST, post-crash & Huber vs. OLS & \multicolumn{1}{c}{\textemdash} & \multicolumn{1}{c}{\textemdash} & -1.57 \\
+JST, normal years & HuberRidge vs. Ridge, free intercept & 0.99 & 0.99 & -1.18 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: Location fit: shift regressed on the one-step Huber location of training residuals.\\
+Mean shift in pp per forecast horizon (U.S.: month; five markets: 3 months; JST: year).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\clearpage
+
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{Crises and normal periods}
+\begin{tabular}{@{}l l S[table-format=-1.2] c S[table-format=-1.2] c@{}}
+\toprule
+Sample & Phase & \multicolumn{1}{c}{Gain} & 95\% CI & \multicolumn{1}{c}{Level contribution} & 95\% CI \\
+\midrule
+Shiller--FRED & Before & 1.17 & \CI{-0.94}{10.10} & 1.45 & \CI{-0.09}{7.50} \\
+Shiller--FRED & During & -1.77 & \CI{-36.02}{3.40} & -1.64 & \CI{-32.40}{3.24} \\
+Shiller--FRED & After & 6.15 & \CI{-0.45}{8.87} & 5.95 & \CI{2.42}{11.78} \\
+\addlinespace[3pt]
+Goyal 2025 & Before & -0.56 & \CI{-36.67}{13.09} & -0.14 & \CI{-39.05}{7.03} \\
+Goyal 2025 & During & -2.10 & \CI{-4.48}{0.80} & -1.97 & \CI{-4.48}{0.72} \\
+Goyal 2025 & After & 4.21 & \CI{0.17}{9.02} & 3.80 & \CI{0.19}{8.11} \\
+\addlinespace[3pt]
+JST (16 markets) & Post-crash & -3.32 & \CI{-7.97}{2.11} & -1.97 & \CI{-4.19}{1.26} \\
+JST (16 markets) & Normal years & -3.19 & \CI{-5.24}{-0.81} & -2.73 & \CI{-4.10}{-1.08} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: U.S. monthly, 1999--2021. JST annual, 1892--2020.\\
+Gain (\%), level contribution (pp), 95\% confidence intervals in brackets. Huber relative to OLS.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{threeparttable}
+\caption{Convexity and the Huber--mean gap}
+\begin{tabular}{@{}l S[table-format=-1.2] S[table-format=-1.2] S[table-format=-1.2] S[table-format=-1.2]@{}}
+\toprule
+Sample & \multicolumn{1}{c}{\shortstack{Theil--Sen\\slope}} & \multicolumn{1}{c}{CRM gain} & \multicolumn{1}{c}{LMC gain} & \multicolumn{1}{c}{Huber gain} \\
+\midrule
+JST housing and bonds & -0.88 & 0.98 & 0.82 & -0.07 \\
+ & \multicolumn{1}{c}{\footnotesize \CI{-1.90}{-0.14}} & \multicolumn{1}{c}{\footnotesize \CI{0.09}{2.21}} & \multicolumn{1}{c}{\footnotesize \CI{0.17}{1.53}} & \multicolumn{1}{c}{\footnotesize \CI{-0.85}{0.98}} \\
+\addlinespace[3pt]
+JST equity & -0.81 & 0.90 & 0.42 & 0.34 \\
+ & \multicolumn{1}{c}{\footnotesize } & \multicolumn{1}{c}{\footnotesize \CI{0.32}{5.19}} & \multicolumn{1}{c}{\footnotesize \CI{0.18}{3.87}} & \multicolumn{1}{c}{\footnotesize \CI{-0.75}{5.24}} \\
+\addlinespace[3pt]
+JST housing & -1.53 & 1.51 & 1.36 & 0.24 \\
+ & \multicolumn{1}{c}{\footnotesize } & \multicolumn{1}{c}{\footnotesize \CI{0.13}{3.64}} & \multicolumn{1}{c}{\footnotesize \CI{0.11}{2.65}} & \multicolumn{1}{c}{\footnotesize \CI{-1.21}{2.26}} \\
+\addlinespace[3pt]
+JST bonds & -0.55 & 0.44 & 0.29 & -0.38 \\
+ & \multicolumn{1}{c}{\footnotesize } & \multicolumn{1}{c}{\footnotesize \CI{-0.56}{1.37}} & \multicolumn{1}{c}{\footnotesize \CI{0.08}{0.52}} & \multicolumn{1}{c}{\footnotesize \CI{-1.22}{0.45}} \\
+\addlinespace[3pt]
+U.S. monthly equity & \multicolumn{1}{c}{\textemdash} & -0.63 & \multicolumn{1}{c}{\textemdash} & \multicolumn{1}{c}{\textemdash} \\
+ &  & \multicolumn{1}{c}{\footnotesize \CI{-1.41}{0.16}} &  &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Notes: Gains (\%). JST: rolling 30 years. U.S.: rolling 360 months vs expanding mean.\\
+CRM, convexity-corrected robust mean, LMC, lognormal mean correction.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\end{document}
